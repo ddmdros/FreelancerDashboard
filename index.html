@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreelanceBoard</title>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <header>
+                <div class="logo-wrapper">
+                    <span class="texto-logo">FreelanceBoard</span>
+                    <button id="btn-reduzir-nav">
+                        <span class="material-symbols-outlined" id="icone-toggle">menu</span>
+                    </button>
+                </div>
+            </header>
+
+            <nav>
+                <ul id="menu-lista">
+                    <li>
+                        <a href="#" class="active-link">
+                            <span class="material-symbols-outlined">home</span>
+                            <span class="texto-link">Início</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="material-symbols-outlined">folder</span>
+                            <span class="texto-link">Projetos</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span class="material-symbols-outlined">group</span>
+                            <span class="texto-link">Clientes</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </aside>
+
+        <main class="content">
+            <!-- header do exercício 3 aqui -->
+            <header id="titulo-painel" class="descricao-header">
+                Título inicial
+            </header>
+
+            <section class="dashboard-grid">
+
+                <div class="card-info-usuario">
+                    <div class="perfil-header">
+                        <div class="avatar-wrapper">
+                            <input type="file" id="input-upload-avatar" accept="image/*" style="display: none;">
+                            <!-- exercicio 5 -->
+                            <img id="foto-perfil" src="https://cdn-icons-png.flaticon.com/512/3607/3607444.png"
+                                alt="Foto de Perfil">
+                            <span class="status-indicator disponivel" id="status-tag"></span>
+                        </div>
+
+                        <div class="perfil-info">
+                            <p id="mensagem-boas-vindas">Bem-vindo de volta,</p>
+                            <h2 class="user-name-text">Diogo Medeiros</h2>
+                            <div class="status-badge">
+                                <span id="status-texto">Disponível</span>
+                                <button id="btn-alternar-status">Alterar</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr class="divisor">
+
+                    <div class="perfil-body">
+                        <h3>Minhas Habilidades</h3>
+                        <ul id="lista-skills">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>JS</li>
+                            <li>React</li>
+                            <li>Node</li>
+                        </ul>
+
+                        <div class="skills-actions">
+                            <div class="input-group">
+                                <input type="text" class="input-list" id="input-skills"
+                                    placeholder="Nova habilidade...">
+                                <button id="btn-inserir-skill">Adicionar</button>
+                            </div>
+                            <button id="btn-remover-ultima-skill">Remover última</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <section class="card-galeria">
+                    <div class="social-media-container">
+                        <div class="social-media-main">
+                            <img src="img/HugoScreenShot.png" alt="Projeto Hugo" class="img-projeto-zoom"
+                                id="img-projeto">
+
+                            <span class="material-symbols-outlined" id="coracao-feedback">favorite</span>
+                        </div>
+                        <div class="social-media-footer">
+
+                            <div class="legenda-publicacao">
+                                <span class="username-social-media">ddmdros</span>
+                                <span class="txt-legenda">Novo projeto em C# disponível! <span class="hashtag">#gamedev
+                                        #softwareengineering</span></span>
+                            </div>
+
+                            <div class="interacoes">
+
+                                <div class="btn-interacao-item" id="btn-curtir-post">
+                                    <span class="material-symbols-outlined" id="coracao">favorite</span>
+                                    <p class="curtidas-frase">
+                                        <span id="curtidas-count">0</span>
+                                        <span id="curtidas-noun-agreement">curtida</span>
+                                    </p>
+                                </div>
+
+                                <div class="btn-interacao-item" id="btn-abrir-comentarios">
+                                    <span class="material-symbols-outlined" id="comentario">chat_bubble</span>
+                                    <p class="num-comentarios-frase">
+                                        <span id="comentarios-count"></span>
+                                        <span id="comentarios-noun-agreement">comentário</span>
+                                    </p>
+                                </div>
+
+                                <div class="btn-interacao-item" id="btn-salvar">
+                                    <span class="material-symbols-outlined" id="bookmark-txt">bookmark</span>
+                                    <p class="salvar-frase">Salvar</p>
+                                </div>
+
+                            </div>
+                            <div class="secao-comentarios" id="lista-comentarios" style="display: none;">
+                                <div class="container-scroll-comentarios" id="container-scroll">
+                                    <div class="comentario">
+                                        <img class="img-perfil-coment"
+                                            src="https://img.freepik.com/fotos-gratis/mulher-de-tiro-medio-passando-bons-momentos-ao-ar-livre_23-2150757174.jpg?semt=ais_hybrid&w=740&q=80"
+                                            alt="Imagem de perfil fake simulando mulher jovem">
+                                        <p class="txt-comentario">Ficou incrível! Parabéns, Diogo!</p>
+                                    </div>
+                                    <div class="comentario">
+                                        <img class="img-perfil-coment"
+                                            src="https://img.freepik.com/fotos-gratis/homem-bonito-posando-e-sorrindo_23-2149396133.jpg?semt=ais_hybrid&w=740&q=80"
+                                            alt="Imagem de perfil fake simulando homem jovem">
+                                        <p class="txt-comentario">Boaaa! Passa o link do GitHub pra nois!</p>
+                                    </div>
+                                </div>
+
+                                <div class="input-comentario-group">
+                                    <input type="text" id="input-novo-comentario"
+                                        placeholder="Escreva um comentário...">
+                                    <button id="btn-enviar-comentario">Postar</button>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+                    </div>
+
+
+                </section>
+
+
+                <section class="card-depoimento">
+                    <!-- <h2>Depoimento do dia</h2> -->
+                    <div id="section-depoimentos">
+                        <div class="item-depoimento">
+                            <p class="autor-item" style="font-size: 20px; font-weight: 500; color: rgb(144, 152, 144)">
+                                <strong>Depoimento<br>do dia</strong>
+                            </p>
+                        </div>
+                    </div>
+
+                    <button id="btn-gerar-depoimento">Gerar Depoimento</button>
+
+                </section>
+
+
+                <section class="card-visualizacao-perfil">
+                    <div class="header-visualizacao">
+                        <!-- <h2>Visualizações</h2> -->
+                    </div>
+
+                    <div class="visualizacao-wrapper">
+                        <p>Visualizações do perfil: <span id="contador-visualizacoes"></span></p>
+                        <button id="btn-ver-perfil-publico">Ver perfil público</button>
+                    </div>
+                </section>
+
+                <section class="card-deploy">
+                    <div class="header-visualizacao">
+                        <!-- <h2>Deploy</h2> -->
+                    </div>
+                    <div class="visualizacao-wrapper">
+                        <!-- <p>3 Ativos</p> -->
+                        <button id="btn-deploy">Fazer deploy</button>
+                    </div>
+                </section>
+
+
+                <section class="card-task-list">
+                    <h2>Lista de tarefas</h2>
+
+                    <div class="input-group">
+                        <input type="text" class="input-list" id="input-task" placeholder="Nova tarefa...">
+                        <button id="btn-inserir-task">Adicionar tarefa</button>
+                    </div>
+
+                    <div class="active-task-list">
+
+                        <div class="task-element">
+                            <p>Terminar AT Interatividade</p>
+                            <button class="btn-remove-task material-symbols-outlined">delete</button>
+                        </div>
+
+                        <div class="task-element">
+                            <p>Terminar AT IA</p>
+                            <button class="btn-remove-task material-symbols-outlined">delete</button>
+                        </div>
+
+                        <div class="task-element">
+                            <p>Terminar AT JSII</p>
+                            <button class="btn-remove-task material-symbols-outlined">delete</button>
+                        </div>
+                    </div>
+
+
+                </section>
+
+                <section class="card-cadastros">
+                    <div class="wireframe-cadastros">
+                        <header>
+                            <div class="toggle-cadastro">
+                                <div class="cadastro-pj tab-A active" data-target="conteudo-pj">
+                                    <h3>Cadastro PJ</h3>
+                                </div>
+                                <div class="cadastro-pf tab-B" data-target="conteudo-pf">
+                                    <h3>Cadastro PF</h3>
+                                </div>
+                            </div>
+                        </header>
+
+                        <div class="cadastro-form-container">
+
+                            <div id="conteudo-pj" class="tab-content active">
+                                <div class="formularios-cadastro">
+                                    <form method="POST" id="form-cadastro-pj" class="formulario-wrapper" novalidate>
+
+                                        <div class="wrapper-form">
+                                            <label for="pj-nome">Nome da Empresa</label>
+                                            <input type="text" class="input-list" name="nome" id="pj-nome"
+                                                placeholder="Ex: Minha Empresa SA" required>
+                                            <span class="regras-negocio-labels-cadastro" id="erro-pj-nome"><span
+                                                    class="hashtag-erro">*</span>
+                                                Mínimo de 4 caracteres, deve conter a sigla "SA"
+                                            </span>
+                                        </div>
+
+                                        <div class="wrapper-form">
+                                            <label for="pj-data">Data Fundação</label>
+                                            <input type="date" class="input-list" name="data-fundacao" id="pj-data">
+                                            <span class="regras-negocio-labels-cadastro" id="erro-pj-data"
+                                                required><span class="hashtag-erro">*</span>
+                                                Data posterior a 01/01/2000
+                                            </span>
+                                        </div>
+
+                                        <div class="wrapper-form">
+                                            <label for="pj-email">Email Corporativo</label>
+                                            <input type="email" class="input-list" name="email" id="pj-email"
+                                                placeholder="contato@empresa.com" required>
+                                            <span class="regras-negocio-labels-cadastro" id="erro-pj-email"><span
+                                                    class="hashtag-erro">*</span>
+                                                Deve conter "@" e "." (com "@" antes do ponto)
+                                            </span>
+                                        </div>
+
+                                        <div class="wrapper-form">
+                                            <label for="pj-atuacao">Atuação</label>
+                                            <select name="atuacao" id="pj-atuacao" class="select-cadastro" required>
+                                                <option value="" id="atuacao-null" disabled selected>Selecione uma opção
+                                                </option>
+                                                <option value="vendas">Vendas</option>
+                                                <option value="marketing">Marketing</option>
+                                                <option value="aplicativos">Aplicativos</option>
+                                            </select>
+                                            <span class="regras-negocio-labels-cadastro" id="erro-pj-atuacao"><span
+                                                    class="hashtag-erro">*</span>
+                                                Selecione uma das opções acima
+                                            </span>
+                                        </div>
+
+                                        <div class="wrapper-form" id="cadastro-pj-descricao-area">
+                                            <label for="pj-descricao">Descrição da Empresa</label>
+                                            <textarea id="pj-descricao" name="descricao"
+                                                placeholder="Conte um pouco sobre o negócio..." maxlength="100"
+                                                required></textarea>
+                                            <span class="regras-negocio-labels-cadastro" id="erro-pj-descricao"><span
+                                                    class="hashtag-erro">*</span>
+                                                Máximo de 50 caracteres
+                                            </span>
+                                        </div>
+
+                                        <button type="submit" id="btn-cadastrar-empresa">Cadastrar Empresa</button>
+
+                                    </form>
+                                </div>
+                            </div>
+
+
+                            <div id="conteudo-pf" class="tab-content">
+                                <form method="GET" id="form-cadastro-pf" class="formulario-wrapper" novalidate>
+
+                                    <div class="wrapper-form">
+                                        <label for="pf-login">Login</label>
+                                        <input type="text" class="input-list" name="user-login" placeholder="Login"
+                                            id="pf-login" required>
+                                        <span class="regras-negocio-labels-cadastro" id="erro-pf-login"><span
+                                                class="hashtag-erro">*</span>Máximo de 8 caracteres</span>
+                                    </div>
+
+                                    <div class="wrapper-form">
+                                        <label for="pf-idade">Idade</label>
+                                        <input type="number" class="input-list" name="pf-idade" id="pf-idade"
+                                            placeholder="Idade" required>
+                                        <span class="regras-negocio-labels-cadastro" id="erro-pf-idade"><span
+                                                class="hashtag-erro">*</span>Maior que 12 anos</span>
+                                    </div>
+
+                                    <div class="wrapper-form">
+                                        <label for="pf-genero">Gênero</label>
+                                        <select name="selecao-genero" id="pf-genero" class="select-cadastro" required>
+                                            <option value="" disabled selected>Selecione uma opção</option>
+                                            <option value="masculino">Masculino</option>
+                                            <option value="feminino">Feminino</option>
+                                            <option value="nao-binario">Não binário</option>
+                                            <option value="outros">Outros/Prefiro não informar</option>
+                                        </select>
+                                        <span class="regras-negocio-labels-cadastro" id="erro-pf-genero"><span
+                                                class="hashtag-erro">*</span>Selecione uma opção</span>
+                                    </div>
+
+                                    <div class="wrapper-form">
+                                        <label>Estilos Musicais</label>
+                                        <div class="checkbox-group">
+                                            <label><input type="checkbox" name="musica" value="rock"> Rock</label>
+                                            <label><input type="checkbox" name="musica" value="mpb"> MPB</label>
+                                            <label><input type="checkbox" name="musica" value="funk"> Funk</label>
+                                            <label><input type="checkbox" name="musica" value="pop"> Pop</label>
+                                        </div>
+                                        <span class="regras-negocio-labels-cadastro" id="erro-pf-musica"><span
+                                                class="hashtag-erro">*</span>Selecione pelo
+                                            menos 2 opções</span>
+                                    </div>
+
+                                    <div class="wrapper-form">
+                                        <label for="pf-senha">Senha</label>
+                                        <input type="password" class="input-list" id="pf-senha" placeholder="Senha">
+                                        <span class="regras-negocio-labels-cadastro" id="erro-pf-senha"><span
+                                                class="hashtag-erro">*</span>Entre 4 e 10
+                                            caracteres</span>
+                                    </div>
+
+                                    <div class="wrapper-form">
+                                        <label for="pf-senha-confirma">Confirmar Senha</label>
+                                        <input type="password" class="input-list" id="pf-senha-confirma"
+                                            placeholder="Repita a senha">
+                                        <span class="regras-negocio-labels-cadastro" id="erro-pf-senha-confirma"><span
+                                                class="hashtag-erro">*</span>As
+                                            senhas devem ser iguais</span>
+                                    </div>
+
+                                    <button type="submit" id="btn-cadastrar-pf">Cadastrar Desenvolvedor</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </section>
+
+                <section class="card-form-whatsapp">
+                    <h3>Cobrança via WhatsApp</h3>
+                    <form id="form-whatsapp" class="formulario-wrapper" novalidate>
+    
+                            <div class="wrapper-form">
+                                <label for="wa-telefone">Telefone do cliente</label>
+                                <input type="tel" class="input-list" id="wa-telefone" placeholder="(00) 00000-0000"
+                                    required>
+                                <span class="regras-negocio-labels-cadastro" id="erro-wa-telefone">
+                                    <span class="hashtag-erro">*</span>Informe um número válido com DDD
+                                </span>
+                            </div>
+    
+                            <div class="wrapper-form" style="grid-column: span 2;">
+                                <label for="wa-mensagem">Mensagem de cobrança</label>
+                                <textarea id="wa-mensagem" class="input-list"
+                                    placeholder="Olá, notamos um pendência..." style="resize: none; height: 80px;"
+                                    required></textarea>
+                                <span class="regras-negocio-labels-cadastro" id="erro-wa-mensagem">
+                                    <span class="hashtag-erro">*</span>A mensagem não pode estar vazia
+                                </span>
+                            </div>
+    
+                            <button type="submit" id="btn-enviar-wa" style="grid-column: span 2;">
+                                Enviar Cobrança
+                            </button>
+                        </form>
+                </section>
+            
+
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
