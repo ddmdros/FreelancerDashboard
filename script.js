@@ -884,9 +884,54 @@ formWA.addEventListener("submit", (e) => {
 //  botão reduzir nav
 const btnReduzir = document.getElementById("btn-reduzir-nav");
 const appContainer = document.querySelector(".app-container");
+const iconeToggle = document.getElementById("icone-toggle");
+
+function atualizarIconeSidebar() {
+    if (window.innerWidth <= 1366) {
+        if (appContainer.classList.contains("reduzido")) {
+            iconeToggle.textContent = "menu";
+        } else {
+            iconeToggle.textContent = "close";
+        }
+    } else {
+        iconeToggle.textContent = "menu";
+    }
+}
 
 btnReduzir.addEventListener("click", function () {
     appContainer.classList.toggle("reduzido");
+    atualizarIconeSidebar();
+});
+
+// Close sidebar when clicking the backdrop overlay on mobile
+const sidebarBackdrop = document.querySelector(".sidebar-backdrop");
+if (sidebarBackdrop) {
+    sidebarBackdrop.addEventListener("click", function () {
+        appContainer.classList.add("reduzido");
+        atualizarIconeSidebar();
+    });
+}
+
+// Close sidebar drawer when clicking a navigation link on mobile/tablet
+const sidebarLinks = document.querySelectorAll(".sidebar nav a");
+sidebarLinks.forEach(link => {
+    link.addEventListener("click", function () {
+        if (window.innerWidth <= 1366) {
+            appContainer.classList.add("reduzido");
+            atualizarIconeSidebar();
+        }
+    });
+});
+
+// Auto-collapse navigation drawer on screen load if width is <= 1366px
+if (window.innerWidth <= 1366) {
+    appContainer.classList.add("reduzido");
+    atualizarIconeSidebar();
+}
+
+// Ensure icon matches state if screen size is resized manually
+window.addEventListener("resize", function () {
+    atualizarIconeSidebar();
 });
 
 

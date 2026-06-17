@@ -1417,7 +1417,11 @@ textarea:focus{
 
 /* #region RESPONSIVIDADE  */
 
-/* podia ser bem mais granular, mas já me passei nesse AT, então simplifiquei :P */
+/* Backdrop styling */
+.sidebar-backdrop {
+    display: none;
+}
+
 @media (max-width: 1366px){
 
     html,
@@ -1430,6 +1434,7 @@ textarea:focus{
         display: block !important;
     }
 
+    /* Sidebar drawer effect */
     .sidebar {
         position: fixed;
         top: 0;
@@ -1445,9 +1450,39 @@ textarea:focus{
         left: 0;
     }
 
-    #titulo-painel{
-        margin-top: -50px;
-        padding-left: 70px;
+    /* Backdrop overlay behind sidebar */
+    .sidebar-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 9998; /* Just below sidebar */
+        transition: opacity 0.3s ease;
+        opacity: 0;
+        pointer-events: none;
+        display: block;
+    }
+
+    .app-container:not(.reduzido) .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* Sticky responsive header bar */
+    #titulo-painel {
+        position: sticky;
+        top: 0;
+        z-index: 9997; /* Just below backdrop */
+        padding: 15px 15px 15px 70px;
+        margin-top: 0;
+        height: 70px;
+        display: flex;
+        align-items: center;
+        background-color: #1a1a1a;
+        border-bottom: 1px solid #222;
     }
   
     header{
@@ -1460,36 +1495,146 @@ textarea:focus{
         margin-bottom: 8px;
     }
     
+    /* Hamburger menu toggle button style */
     #btn-reduzir-nav{
         position: fixed;
-        top: 29px;
-        left: 200px;
+        top: 15px;
+        left: 205px;
+        z-index: 10000;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #1a1a1a;
+        border: 1px solid #333;
+        border-radius: 8px;
+        color: white;
+        transition: 0.2s;
     }
 
     .app-container.reduzido #btn-reduzir-nav{
-        top: 29px;
-        left: 25px;
+        top: 15px;
+        left: 15px;
     } 
 
     main {
         width: 100% !important;
-        padding-top: 60px;
+        padding-top: 0 !important;
+        overflow: visible !important;
+        height: auto !important;
+        min-height: 100vh;
     }
 
+    /* Beautiful 2-column grid layout for tablets */
     .dashboard-grid {
-        grid-template-columns: 1fr;
-        grid-auto-rows: auto;
+        grid-template-columns: repeat(2, 1fr);
         gap: 20px;
+        padding: 20px;
     }
 
     .dashboard-grid>div,
     .dashboard-grid>section {
-        grid-column: 1 / -1 !important;
+        grid-column: span 2 !important;
         grid-row: auto !important;
         height: auto !important;
         min-height: 250px;
     }
 
+    /* Place small view metrics and action cards side by side */
+    .card-visualizacao-perfil {
+        grid-column: span 1 !important;
+    }
+
+    .card-deploy {
+        grid-column: span 1 !important;
+    }
+
+    /* Fix image collapsing inside the interactive post */
+    .social-media-main {
+        height: 220px;
+        flex: none;
+    }
+
+}
+
+/* Portrait mobile optimization */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .dashboard-grid > div,
+    .dashboard-grid > section {
+        grid-column: 1 / -1 !important;
+    }
+
+    /* Keep metric/action cards side by side on screens down to 360px */
+    @media (min-width: 360px) {
+        .dashboard-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .dashboard-grid > div,
+        .dashboard-grid > section {
+            grid-column: span 2 !important;
+        }
+        .card-visualizacao-perfil,
+        .card-deploy {
+            grid-column: span 1 !important;
+        }
+    }
+
+    /* Collapse forms to single-column */
+    .formulario-wrapper {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    #cadastro-pj-descricao-area,
+    #btn-cadastrar-empresa,
+    #btn-cadastrar-pf,
+    .wrapper-form {
+        grid-column: span 1 !important;
+    }
+
+    #form-whatsapp .wrapper-form,
+    #form-whatsapp button {
+        grid-column: span 1 !important;
+    }
+
+    /* Improve paddings and spacing on mobile */
+    .cadastro-form-container {
+        padding: 15px;
+    }
+
+    .toggle-cadastro h3 {
+        padding: 10px 15px;
+        font-size: 13px;
+    }
+
+    /* Prevent interaction items overflow in post */
+    .btn-interacao-item {
+        padding: 4px 6px;
+        gap: 4px;
+    }
+
+    .btn-interacao-item p {
+        font-size: 0.8rem;
+    }
+}
+
+/* Extremely small mobile layout fix */
+@media (max-width: 360px) {
+    .btn-interacao-item p {
+        display: none; /* Hide text, keep only icons to avoid squeeze */
+    }
+    
+    .toggle-cadastro h3 {
+        padding: 10px 8px;
+        font-size: 12px;
+    }
 }
 
 /* #endregion */
